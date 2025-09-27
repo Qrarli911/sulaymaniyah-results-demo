@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ar">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>عينة نتائج السادس — السليمانية (تجريبي)</title>
+  <style>
+    body { font-family: Tahoma, Arial, sans-serif; direction: rtl; padding: 20px; background:#f7f7f7; }
+    .container { max-width:900px; margin:0 auto; background:white; padding:20px; border-radius:8px; box-shadow:0 2px 8px rgba(0,0,0,.06); }
+    header { text-align:center; margin-bottom:18px; }
+    .warning { color:#8a0303; background:#ffecec; border:1px solid #ffcece; padding:10px; border-radius:6px; font-weight:bold; }
+    table { width:100%; border-collapse:collapse; margin-top:14px; }
+    th, td { padding:8px 10px; border:1px solid #ddd; text-align:center; }
+    th { background:#f0f0f0; }
+    .label { margin-top:12px; display:inline-block; }
+    .note { margin-top:12px; color:#555; font-size:14px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>عينة نتائج السادس (تجريبي) — السليمانية</h1>
+      <p class="warning">⚠️ ملاحظة: هذه صفحة <strong>تجريبية</strong> وليست نتائج رسمية.</p>
+    </header>
+
+    <div>
+      <label class="label">اختر الشعبة:</label>
+      <select id="stream" onchange="renderTable()">
+        <option value="علمي">علمي</option>
+        <option value="ادبي">أدبي</option>
+      </select>
+    </div>
+
+    <div id="resultsArea"></div>
+
+    <p class="note">
+      مثال: لا تسمح لهذا القالب بأن يحل محل أي مصدر رسمي. لإظهار بيانات حقيقية استخدم مصادر وزارة التربية أو الموقع الرسمي لمديرية السليمانية.
+    </p>
+  </div>
+
+<script>
+  const sample = {
+    "علمي": [
+      {id: "001", name: "طالب أ", total: 700, obtained: 582, percent: "83.14"},
+      {id: "002", name: "طالب ب", total: 700, obtained: 548, percent: "78.29"},
+      {id: "003", name: "طالبة ج", total: 700, obtained: 611, percent: "87.29"}
+    ],
+    "ادبي": [
+      {id: "101", name: "طالب د", total: 700, obtained: 492, percent: "70.29"},
+      {id: "102", name: "طالبة ه", total: 700, obtained: 538, percent: "76.86"},
+      {id: "103", name: "طالب و", total: 700, obtained: 459, percent: "65.57"}
+    ]
+  };
+
+  function renderTable(){
+    const stream = document.getElementById('stream').value;
+    const data = sample[stream];
+    let html = '<table><thead><tr><th>الرقم</th><th>اسم الطالب</th><th>المجموع</th><th>الحاصل</th><th>النسبة %</th></tr></thead><tbody>';
+    data.forEach(r=>{
+      html += `<tr><td>${r.id}</td><td>${r.name}</td><td>${r.total}</td><td>${r.obtained}</td><td>${r.percent}</td></tr>`;
+    });
+    html += '</tbody></table>';
+    document.getElementById('resultsArea').innerHTML = html;
+  }
+
+  // عرض افتراضي
+  renderTable();
+</script>
+</body>
+</html>
